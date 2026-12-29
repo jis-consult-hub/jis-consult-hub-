@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JIS CONSULT HUB | Your Trusted Educational Consultant</title>
+  <meta name="description" content="Get educational consultancy, admissions and registration support, and JAMB CBT practice with JIS CONSULT HUB.">
+  <script>
+    const routes = {
+      '/register': ['register', 'Student Registration'],
+      '/login': ['login', 'Student Login'],
+      '/student': ['student', 'Student Portal'],
+      '/admin': ['admin', 'Admin Dashboard']
+    };
+    const route = routes[location.pathname.replace(/\/$/, '')];
+    const callback = new URLSearchParams(location.hash.slice(1));
+    if (!route && (callback.has('access_token') || callback.has('error_code'))) {
+      location.replace('/student/' + location.search + location.hash);
+    }
+    if (route) {
+      document.documentElement.dataset.page = route[0];
+      document.title = route[1] + ' | JIS CONSULT HUB';
+      const robots = document.createElement('meta');
+      robots.name = 'robots';
+      robots.content = 'noindex';
+      document.head.append(robots);
+    }
+    if (route?.[0] === 'admin') {
+      const styles = document.createElement('link');
+      styles.rel = 'stylesheet';
+      styles.href = '/assets/admin.css';
+      document.head.append(styles);
+    }
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div id="public-site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-layout">
+      <a class="brand" href="/" aria-label="JIS Consult Hub home"><span class="brand-mark" aria-hidden="true">JIS</span><span>JIS <b>CONSULT HUB</b></span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#cbt">JAMB CBT</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button button-outline header-login" href="/login/">Student Login <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-light"><span></span> JIS CONSULT HUB</p>
+          <h1 id="hero-title">Your Trusted<br class="hero-break"> <em>Educational</em><br class="hero-break"> Consultant.</h1>
+          <p class="hero-description">Get help with school admissions, exam registrations and educational documents. Prepare for JAMB with computer-based practice.</p>
+          <div class="action-row" id="account">
+            <a class="button button-gold" href="/register/">Student Registration <span aria-hidden="true">↗</span></a>
+            <a class="button button-light" href="/login/">Student Login</a>
+          </div>
+          <a class="hero-contact" href="https://wa.me/2348165507972" target="_blank" rel="noopener noreferrer"><span class="contact-dot" aria-hidden="true"></span> Chat on WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-visual">
+          <img src="/assets/jis-student-support.webp" width="1100" height="733" alt="Students working together with a teacher in a library" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap about-section" id="about">
+      <div>
+        <p class="eyebrow"><span></span> About Us</p>
+        <h2>Guidance for your<br class="about-break"> next step.</h2>
+      </div>
+      <p>JIS CONSULT HUB helps students and families navigate admissions, exam registrations and the paperwork that comes with them. Whether you’re applying to school, getting your results or preparing for JAMB, we help you figure out what to do next.</p>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="wrap">
+        <p class="eyebrow"><span></span> Our Services</p>
+        <h2>Educational consultancy</h2>
+        <div class="services-grid">
+          <article class="service-card">
+            <h3>Admissions support</h3>
+            <p>Post-UTME and School of Nursing registration assistance.</p>
+          </article>
+          <article class="service-card">
+            <h3>JAMB services</h3>
+            <p>Original JAMB result printing and help with JAMB login details.</p>
+          </article>
+          <article class="service-card">
+            <h3>Document services</h3>
+            <p>Admission letter printing, State of Origin certificates and birth certificate assistance.</p>
+          </article>
+          <article class="service-card">
+            <h3>NECO tokens</h3>
+            <p>Buy a NECO token to check your examination results.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap cbt-section" id="cbt">
+      <div class="cbt-layout">
+        <div>
+          <p class="eyebrow eyebrow-light"><span></span> Exam preparation</p>
+          <h2>JAMB CBT Practice</h2>
+          <p>Choose a subject and sign in to see the practice questions available in your student portal.</p>
+          <a class="button button-gold" href="/student/">Open Student Portal <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="subject-links" aria-label="JAMB practice subjects">
+          <li><a href="/student/?subject=english">English <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/student/?subject=mathematics">Mathematics <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/student/?subject=physics">Physics <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/student/?subject=chemistry">Chemistry <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/student/?subject=biology">Biology <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="wrap contact-layout">
+        <div>
+          <p class="eyebrow"><span></span> Contact</p>
+          <h2>Talk to us on WhatsApp.</h2>
+          <p>Ask about registrations, documents or JAMB practice.</p>
+        </div>
+        <a class="button button-purple" href="https://wa.me/2348165507972" target="_blank" rel="noopener noreferrer">WhatsApp 08165507972 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-layout">
+      <a class="brand" href="/" aria-label="JIS Consult Hub home"><span class="brand-mark" aria-hidden="true">JIS</span><span>JIS <b>CONSULT HUB</b></span></a>
+      <span>Your Trusted Educational Consultant</span>
+      <a href="/admin/">Admin sign in</a>
+    </div>
+  </footer>
+</div>
+
+<div id="student-site">
+  <header class="site-header">
+    <div class="wrap header-layout">
+      <a class="brand" href="/" aria-label="JIS Consult Hub home"><span class="brand-mark" aria-hidden="true">JIS</span><span>JIS <b>CONSULT HUB</b></span></a>
+      <a class="back-link" href="/"><span aria-hidden="true">←</span> Back to homepage</a>
+    </div>
+  </header>
+  <main class="student-main wrap">
+    <section class="account-card" id="student-gate" aria-labelledby="account-title">
+      <p class="eyebrow"><span></span> Student account</p>
+      <h1 id="account-title">Student Login</h1>
+      <p id="account-intro"></p>
+      <form id="auth-form" hidden>
+        <div id="registration-fields" hidden>
+          <label for="full-name">Full name</label>
+          <input id="full-name" name="fullName" autocomplete="name">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel">
+          <label for="level">Current education level</label>
+          <select id="level" name="level">
+            <option value="">Select level</option>
+            <option>Secondary school</option>
+            <option>SS3 / JAMB candidate</option>
+            <option>Undergraduate</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required>
+        <button class="button button-purple" type="submit">Student Login</button>
+      </form>
+      <p id="student-status" class="account-status" role="status">Checking your session…</p>
+      <p id="account-switch" hidden><span></span> <a></a></p>
+      <div id="account-restricted" class="action-row" hidden>
+        <a class="button button-outline" href="/admin/" hidden>Go to admin dashboard</a>
+        <button class="button button-purple" type="button" data-sign-out>Use another account</button>
+      </div>
+    </section>
+
+    <section class="practice-card" id="student-practice" aria-labelledby="practice-title" hidden>
+      <div class="practice-header">
+        <div>
+          <p class="eyebrow"><span></span> Student Portal</p>
+          <h1 id="practice-title">JAMB CBT Practice</h1>
+          <p id="student-welcome"></p>
+        </div>
+        <button class="button button-outline" type="button" data-sign-out>Sign out</button>
+      </div>
+      <div id="practice-exam">
+        <label for="practice-subject">Subject</label>
+        <select id="practice-subject" disabled><option value="">Select a subject</option></select>
+        <p id="practice-status" class="account-status" role="status"></p>
+        <div id="exam-timer" class="exam-timer" role="timer" aria-live="off" hidden>
+          <span>Time remaining</span><strong id="exam-time-left">30:00</strong>
+        </div>
+        <section id="practice-question" aria-label="Practice question" hidden>
+          <fieldset>
+            <legend id="question-text" tabindex="-1"></legend>
+            <div id="question-options"></div>
+          </fieldset>
+          <div class="action-row">
+            <button class="button button-outline" id="question-back" type="button">Previous</button>
+            <button class="button button-purple" id="question-next" type="button">Next question</button>
+            <button class="button button-purple" id="exam-submit" type="button" hidden>Submit Exam</button>
+          </div>
+          <p id="exam-submit-status" class="account-status" role="status"></p>
+        </section>
+      </div>
+
+      <dialog class="exam-confirmation" id="exam-confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
+        <h2 id="confirmation-title">Submit this exam?</h2>
+        <p id="confirmation-message"></p>
+        <div class="action-row">
+          <button class="button button-outline" id="confirmation-cancel" type="button" autofocus>Keep working</button>
+          <button class="button button-purple" id="confirmation-submit" type="button">Confirm submission</button>
+        </div>
+      </dialog>
+
+      <section class="exam-section" id="exam-results" aria-labelledby="results-title" hidden>
+        <div class="exam-section-header">
+          <h2 id="results-title" tabindex="-1">Exam results</h2>
+          <button class="button button-outline" id="exam-new" type="button">Choose a subject</button>
+        </div>
+        <p id="result-subject"></p>
+        <dl class="exam-stats" id="result-stats"></dl>
+        <p id="result-review-note" hidden>Answer details were unavailable for this attempt.</p>
+        <details class="exam-review" id="result-review" hidden>
+          <summary>Review answers</summary>
+          <ol id="review-questions"></ol>
+        </details>
+      </section>
+
+      <section class="exam-section" aria-labelledby="history-title">
+        <h2 id="history-title">Previous results</h2>
+        <p id="history-status" class="account-status" role="status"></p>
+        <ul class="exam-history" id="history-list"></ul>
+        <div class="action-row">
+          <button class="button button-outline" id="history-retry" type="button" hidden>Retry history</button>
+          <button class="button button-outline" id="history-more" type="button" hidden>Load more results</button>
+        </div>
+      </section>
+    </section>
+    <noscript><p>Enable JavaScript to sign in to the student portal.</p></noscript>
+  </main>
+</div>
+
+<div id="admin-root">
+  <p class="route-status" role="status">Loading administrator sign-in…</p>
+  <noscript><p>Enable JavaScript to access the administrator sign-in.</p></noscript>
+</div>
+<script type="module">
+  const page = document.documentElement.dataset.page;
+
+  // Public browser credentials only. Never place a service_role/secret key here.
+  const SUPABASE_URL = 'https://jxjnctkssiqwwadblfsj.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_jhj0kRpSrZzgQSiY6XNauA_N49z8Jiv';
+  if (page) {
+    startAccountPage().catch(() => {
+      const status = document.querySelector(page === 'admin' ? '#admin-root [role="status"]' : '#student-status');
+      status.textContent = 'Sign-in is temporarily unavailable. Reload the page to try again.';
+    });
+  }
+
+  async function startAccountPage() {
+    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    if (page === 'admin') {
+      const { mountAdmin } = await import('/assets/admin.js');
+      mountAdmin(supabase, document.querySelector('#admin-root'));
+    } else {
+      const { mountStudent } = await import('/assets/student.js');
+      mountStudent(supabase, page, SUPABASE_PUBLISHABLE_KEY);
+    }
+  }
+</script>
+</body>
+</html>
