@@ -1,0 +1,8 @@
+{
+  "name": "jis-consult-hub",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check assets/student.js && node --check assets/student-exam.js && node --check assets/admin.js && node --check assets/admin-csv.js"
+  }
+}
